@@ -1,0 +1,12 @@
+//Groovy Scripts for model.bspl.track.views.TrackOrdersVO
+
+package model.bspl.track.views
+
+import oracle.jbo.script.annotation.VariableExpression;
+
+@VariableExpression(path="bindSessionId")
+def bindSessionId_VariableScript_Variable()
+{
+adf.context.expressionEvaluator.evaluate('#{pageFlowScope.sessionId}')
+}
+
