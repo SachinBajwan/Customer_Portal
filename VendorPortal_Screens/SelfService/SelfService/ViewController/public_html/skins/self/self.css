@@ -1,0 +1,1007 @@
+@charset "UTF-8";
+/**ADFFaces_Skin_File / DO NOT REMOVE**/
+@namespace af "http://xmlns.oracle.com/adf/faces/rich";
+@namespace dvt "http://xmlns.oracle.com/dss/adf/faces";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+*{
+-webkit-box-sizing:border-box !important;
+    -moz-box-sizing:border-box !important;
+    box-sizing:border-box !important;
+}
+
+af|document,
+af|panelGroupLayout::content,
+af|table::content,
+af|column::content,
+af|inputText::content,
+af|inputDate::content,
+af|selectOneChoice::content,
+af|commandButton::content,
+af|outputText::content,
+af|panelFormLayout::content,
+label, span, h1, h2, h3, h4, h5, h6, a, button, link{
+    font-family:'Poppins', sans-serif !important;
+    font-size:12px;
+    line-height:18px;
+}
+af|document,
+af|panelGroupLayout,
+af|table,
+af|column,
+af|inputText,
+af|inputDate,
+af|selectOneChoice,
+af|commandButton,
+af|outputText,
+af|panelFormLayout{
+-webkit-box-sizing:border-box !important;
+    -moz-box-sizing:border-box !important;
+    box-sizing:border-box !important;
+}
+   
+.cp-main-page {
+    width: 100%;
+    height:100vh;
+    background-color: #ffffff;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:10px;
+}
+.cp-body-wrapper{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    flex-direction:column;
+    width:100%;
+    padding:0 15px;
+    gap:5px;
+}
+.cp-header{
+    width:100%;
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    font-size:12px;
+    color:#333333;
+    gap:8px;
+    background:#dff1ff;
+    padding:0;
+}
+.cp-center-page{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+.cp-heading{
+    font-weight:600;
+    font-size:14px;
+    line-height:22px;
+}
+.cp-subheading-wrapper{
+    display:flex;
+    justify-content:flex-start;
+    align-items:flex-start;
+    flex-direction:column;
+}
+.cp-subheading, .cp-subheading-bold {
+    color: #4e5968;
+    display: block;
+    padding:5px 0 0;
+}
+.cp-subheading-bold{
+    font-weight:700;
+}
+.cp-top-button{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.cp-top-btn{
+    display:flex;
+    flex-direction:row;
+    gap:7px;
+}
+
+input:not([type="radio"]):not([type="checkbox"]), select, textarea{
+    width:100% !important;
+    padding:3px !important;
+    min-height:24px !important;
+    line-height:.7em !important;
+    font-family:'Poppins', sans-serif !important;
+    border:1px solid #c6c6c6 !important;
+    border-radius:3px !important;
+    background-color:#fff !important;
+}
+.input-field, .input-label{
+    width:100%;
+    position:relative;
+    margin-bottom:5px;
+}
+textarea{
+    min-height:48px !important;
+}
+.input-field,.input-label {
+    width:100% !important;
+}
+.input-field td, .input-label td{
+    width:50% !important;
+}
+.input-field td{
+   vertical-align:middle !important;
+}
+.input-label td{
+   vertical-align:top !important;
+}
+.input-field td:first-child, .input-label td:first-child {
+    width:160px !important;
+    white-space:nowrap;
+    padding:0 4px 0 0 !important;
+}
+
+.input-field td:last-child, .input-label td:last-child {
+    width:auto !important;
+}
+.input-field label{
+    font-weight:600 !important;
+    color:#98999c;
+}
+/* =========================================
+   TOOL CONTAINER
+   ========================================= */
+
+.metrics-container, .tools-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* =========================================
+   TOOL CARD
+   ========================================= */
+
+.metric-card, .tool-card {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 15px;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    flex: 1 1 calc(25% - 30px);
+    min-width: 0;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    display:flex;
+    flex-direction:row;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+}
+.metric-card::before, .tool-card::before{
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+}
+.tool-card{
+    justify-content:flex-start;
+    cursor:pointer;
+}
+/* Hover */
+.tool-card:hover {
+    border-color: #7fa9d8;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.10);
+    background: #fbfdff;
+}
+/* =========================================
+   CONTENT
+   ========================================= */
+
+.tool-content {
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    align-items:flex-start;
+    font-size:11px !important;
+    font-weight:normal;
+    gap:2px;
+    color:#a5a5a5;
+}
+.tool-title {
+    color: #2d466e;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* =========================================
+   NOTIFICATION BADGE
+   ========================================= */
+
+.notification-badge {
+    position: absolute;
+
+    top: 7px;
+    right: -16px;
+
+    width: 14px;
+    height: 14px;
+
+    border-radius: 50%;
+
+    background: #d62828;
+
+    color: #ffffff;
+
+    font-size: 8px;
+
+    font-weight: bold;
+
+    text-align: center;
+
+    line-height: 14px;
+}
+
+
+/* =========================================
+   STEP CONTENT
+   ========================================= */
+
+.step-content {
+    margin: 0 58px 40px 58px;
+    border: 1px solid #b8c1cc;
+    border-radius: 8px;
+    padding: 0;
+    background: white;
+}
+
+.contact-step {
+    padding: 0 18px 30px 18px;
+}
+
+.step-title {
+    color: #243f6d;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 15px 0 10px 0;
+    border-bottom: 1px solid #d8dde4;
+}
+
+
+/* =========================================
+   FORM
+   ========================================= */
+
+.contact-form {
+    padding: 20px 10px;
+}
+
+.form-row {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.form-column {
+    width: 33.33%;
+    padding-right: 28px;
+}
+
+.address-column {
+    width: 66.66%;
+    padding-right: 28px;
+}
+
+.language-column {
+    width: 33.33%;
+}
+
+
+/* =========================================
+   INPUTS
+   ========================================= */
+
+.form-column input,
+.address-column input,
+.language-column select {
+    min-height: 36px;
+}
+
+
+/* =========================================
+   VERIFY BUTTON
+   ========================================= */
+
+.verify-button {
+    height: 38px;
+    min-width: 95px;
+    border: 2px solid #347bbb;
+    background: white;
+    color: #2871b4;
+    font-weight: bold;
+}
+
+.verify-input {
+    width: 100%;
+}
+
+
+/* =========================================
+   PAGE HEADER
+   ========================================= */
+
+.review-header {
+    background-color: #1f4e79;
+    color: #ffffff;
+    border: none;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+.review-instruction {
+    color: #ffffff;
+    font-size: 13px;
+    padding: 8px 0;
+}
+
+/* =========================================
+   SECTION HEADERS
+   ========================================= */
+
+.review-section {
+    background-color: #ffffff;
+    border: 1px solid #d6e0eb;
+    margin-bottom: 18px;
+    padding:8px 12px;
+}
+
+.review-section-header {
+    color: #0465bd;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 5px 0;
+    margin-bottom:5px;
+    border-bottom: 1px solid #e6e6e6;
+    width:100%;
+    display:block;
+}
+
+/* =========================================
+   DOCUMENT TABLE
+   ========================================= */
+
+.review-table {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.review-table af|column::column-header-cell {
+    background-color: #1f4e79;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 10px;
+}
+
+.review-table af|column::data-cell {
+    padding: 9px;
+    border-bottom: 1px solid #e0e6ed;
+    color: #333333;
+    font-size: 13px;
+}
+
+/* =========================================
+   CONFIRMATION AREA
+   ========================================= */
+
+.review-confirmation {
+    background-color: #ffffff;
+    border: 1px solid #d6e0eb;
+    padding: 15px;
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+.review-confirmation af|outputText {
+    color: #333333;
+    font-size: 13px;
+    font-weight: bold;
+    padding-left: 8px;
+}
+
+/* =========================================
+   BUTTON CONTAINER
+   ========================================= */
+.button-row {
+    width: 100%;
+    /*margin-top: 45px;*/
+    display:flex;
+    flex-direction:row;
+    justify-content: space-between;
+    align-items: center;
+    gap:10px;
+    padding:10px 20px 0;
+    border-top:1px solid #D6DFE6;
+}
+.button-section{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    gap:10px;
+}
+.common-button{
+    background: #2196f3;
+    color: #ffffff;
+    border-width:1px;
+    border-style:solid;
+    border-color:#2196f3;
+    border-radius: 4px;
+    font-weight: 600;
+    padding:8px 20px !important;
+    text-decoration:none !important;
+    text-shadow:none;
+}
+.common-button:hover{
+    background:rgba(3, 35, 89, 0.9) !important;
+    border-color:rgba(3, 35, 89, 0.9) !important;
+    color:#ffffff !important;
+    text-decoration:none !important;
+    font-weight:600 !important;
+}
+.next-button {
+    background:#347bbb;
+    color:white;
+    border-color:#347bbb;
+}
+.cancel-button {
+    background:#696969;
+    color:white;
+    border-color:#696969;
+}
+.cancel-button:hover{
+    background:#303030 !important;
+    color:white;
+    border-color:#303030 !important;
+}
+.panel{
+    width:100%;
+}
+
+/* --- Form Grid & Input Styling --- */
+.form-grid-container {
+    width: 100%;
+    margin-bottom: 15px;
+    border-spacing: 15px 0;
+}
+
+.notes-textarea textarea {
+    width: 100% !important;
+    height: 90px !important;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    padding: 8px;
+    font-size: 13px;
+}
+
+.search-action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 100%;
+}
+
+.attachment-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.file-chooser-input input {
+    border: 1px solid var(--border-color) !important;
+    border-radius: 4px;
+    padding: 5px;
+    background-color: #f8fafc;
+}
+
+/* --- Data Table & Status Pills --- */
+.data-table {
+    width: 100%;
+}
+
+.status-pill {
+    padding: 4px 14px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-block;
+    text-align: center;
+}
+
+.status-pending {
+    background-color: #feebc8;
+    color: #744210;
+}
+
+.status-approved {
+    background-color: #c6f6d5;
+    color: #22543d;
+}
+
+/* Main card */
+.recent-orders-card {
+    border: 1px solid #b9c3cf;
+    border-radius: 5px;
+    padding: 10px;
+    background: #ffffff;
+    width: 500px;
+    box-sizing: border-box;
+}
+
+/* Title */
+.recent-orders-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: #1d3557;
+    margin-bottom: 8px;
+}
+
+/* Table */
+.recent-orders-table {
+    width: 100%;
+    border: 1px solid #c7cdd5;
+}
+
+/* Table header */
+.recent-orders-wrapper af|table {
+    width:100% !important;
+    display:block !important;
+    min-width:100%;
+    border: 1px solid #c7cdd5;
+}
+.recent-orders-wrapper af|table table{
+    width:100% !important;
+    /*table-layout:fixed;*/
+}
+af|table af|column::column-header-cell{
+    height:20px;
+    color:#2c3746;
+    text-align:center;
+    font-size:11px !important;
+    font-family:'Poppins', sans-serif !important;
+    font-weight:bold;
+    background-image:none; 
+    background-color:#EFF6FF;
+    vertical-align:middle;
+    border-bottom-width:3px !important;
+    border-bottom-color:#99b9e2 !important;
+    padding:3px 6px !important;
+}
+af|table af|column::column-header-cell span{
+    font-size:12px !important;
+}
+af|table th:first-child {
+    border-left:0 !important;
+}
+af|table th:last-child {
+    border-right:0 !important;
+}
+af|table af|column::column-header-cell span{
+    font-weight:500;
+}
+af|table af|column::data-cell{
+    background-color:#ffffff;
+    padding:3px 6px !important;
+    font-family:'Poppins', sans-serif !important;
+    position:relative;
+    border-right-color:#fff !important;
+}
+af|table td:last-child{
+    border-right:0 !important;
+}
+af|dialog.ticket-popup{
+    font-family:'Poppins', sans-serif !important;
+    width:auto !important;
+    max-width:50vw !important;
+    min-width:50vw !important;
+    box-shadow:0 0 4px rgba(0,0,0,0.5) !important;
+}
+@media (max-width:567px){
+    af|dialog{
+        min-width:95% !important;
+    }
+}
+
+af|dialog::header{
+    padding: 10px;
+    border-bottom:1px solid rgba(0,0,0,0.15) !important;
+}
+af|dialog::footer{
+    padding:5px 0;
+}
+af|dialog::footer td{
+    padding:0;
+}
+af|dialog::content{
+    font-family:'Poppins', sans-serif !important;
+    background-color:#ffffff !important;
+}
+af|dialog::content > div{
+    font-family:'Poppins', sans-serif !important;
+    min-width:100% !important;
+}
+
+af|dialog::footer {
+    border-top: 1px solid #CFD8E3;
+}
+/* Order number */
+.order-no {
+    font-size: 11px;
+    color: #263746;
+}
+
+/* Date */
+.order-date {
+    font-size: 11px;
+    color: #263746;
+}
+
+/* Amount */
+.order-amount {
+    font-size: 11px;
+    color: #263746;
+}
+
+/* Status common */
+.status-badge {
+    display: inline-block;
+    min-width: 70px;
+    text-align: center;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* In Transit */
+.status-transit {
+    background-color: #d9e9f5;
+    color: #3682b8;
+}
+
+/* Delivered */
+.status-delivered {
+    background-color: #dcefdc;
+    color: #3b8c42;
+}
+
+/* Approved */
+.status-approved {
+    background-color: #dcefdc;
+    color: #3b8c42;
+}
+
+/* Pending */
+.status-pending {
+    background-color: #ffe3cc;
+    color: #ef812c;
+}
+
+
+/*------Change Password------------------*/
+
+
+/**ADFFaces_Skin_File / DO NOT REMOVE**/
+
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.change-password-page {
+    width: 100% !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    padding: 35px 20px !important;
+
+    background-color: #f4f7fb !important;
+
+    font-family: Arial, sans-serif !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.password-header {
+    width: 440px !important;
+    max-width: 100% !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    align-items: center !important;
+
+    margin-bottom: 25px !important;
+
+    text-align: center !important;
+}
+
+.password-title {
+    display: block !important;
+
+    font-size: 24px !important;
+    font-weight: bold !important;
+
+    color: #243f6e !important;
+
+    margin-bottom: 10px !important;
+}
+
+.password-subtitle {
+    display: block !important;
+
+    font-size: 13px !important;
+
+    color: #7c8798 !important;
+
+    line-height: 20px !important;
+}
+
+
+/* =========================================
+   PASSWORD CARD
+========================================= */
+
+.password-card {
+    width: 440px !important;
+    max-width: 100% !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    padding: 30px !important;
+
+    background-color: #ffffff !important;
+
+    border: 1px solid #dce3ed !important;
+    border-radius: 10px !important;
+
+    box-shadow: 0 4px 15px rgba(30, 60, 100, 0.08) !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* =========================================
+   LABELS
+========================================= */
+
+.password-label {
+    display: block !important;
+
+    font-size: 12px !important;
+    font-weight: bold !important;
+
+    color: #344563 !important;
+
+    margin-top: 15px !important;
+    margin-bottom: 8px !important;
+}
+
+
+/* =========================================
+   INPUT ROW
+========================================= */
+
+.password-input-row {
+    width: 100% !important;
+
+    display: flex !important;
+    flex-direction: row !important;
+
+    align-items: center !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* =========================================
+   INPUT FIELDS
+========================================= */
+
+.password-input {
+    width: 100% !important;
+    height: 38px !important;
+
+    font-size: 13px !important;
+    color: #333333 !important;
+
+    background-color: #ffffff !important;
+
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 5px !important;
+
+    padding: 8px 12px !important;
+
+    box-sizing: border-box !important;
+
+    outline: none !important;
+}
+
+
+/* =========================================
+   PASSWORD RULES
+========================================= */
+
+.password-rules {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 12px 15px !important;
+    background-color: #f7f9fc !important;
+    border: 1px solid #e1e7ef !important;
+    border-radius: 5px !important;
+    box-sizing: border-box !important;
+}
+
+.rules-heading {
+    display: block !important;
+    font-size: 11px !important;
+    font-weight: bold !important;
+    color: #46566b !important;
+    margin-bottom: 6px !important;
+}
+
+.rule-text {
+    display: block !important;
+    font-size: 11px !important;
+    color: #7c8798 !important;
+    line-height: 19px !important;
+}
+
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+.password-messages {
+    display: block !important;
+
+    width: 100% !important;
+
+    margin-top: 12px !important;
+    margin-bottom: 5px !important;
+}
+
+
+/* =========================================
+   BUTTON ROW
+========================================= */
+
+.password-button-row {
+    width: 100% !important;
+
+    display: flex !important;
+    flex-direction: row !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    margin-top: 25px !important;
+}
+
+
+/* =========================================
+   CHANGE PASSWORD BUTTON
+========================================= */
+
+.change-password-button {
+    width: 180px !important;
+    height: 38px !important;
+
+    background-color: #2878b8 !important;
+
+    border: none !important;
+    border-radius: 5px !important;
+
+    color: #ffffff !important;
+
+    font-size: 12px !important;
+    font-weight: bold !important;
+
+    cursor: pointer !important;
+
+    margin-right: 10px !important;
+}
+
+
+/* =========================================
+   CANCEL BUTTON
+========================================= */
+
+.cancel-password-button {
+    width: 100px !important;
+    height: 38px !important;
+
+    background-color: #ffffff !important;
+
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 5px !important;
+
+    color: #526176 !important;
+
+    font-size: 12px !important;
+    font-weight: bold !important;
+
+    cursor: pointer !important;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.password-footer {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-top: 10px !important;
+}
+
+.security-icon {
+    font-size: 13px !important;
+    margin-right: 8px !important;
+}
+
+.security-text {
+    font-size: 11px !important;
+    color: #89929d !important;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .change-password-page {
+        padding: 20px 10px !important;
+    }
+
+    .password-card {
+        width: 100% !important;
+        padding: 20px !important;
+    }
+
+    .password-header,
+    .password-footer {
+        width: 100% !important;
+    }
+
+    .password-title {
+        font-size: 20px !important;
+    }
+
+    .change-password-button {
+        width: 65% !important;
+    }
+
+    .cancel-password-button {
+        width: 35% !important;
+    }
+}
+

@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<jsp:root xmlns:jsp="http://java.sun.com/JSP/Page" version="2.1" xmlns:af="http://xmlns.oracle.com/adf/faces/rich">
+  
+   <af:panelGroupLayout id="pglMain" styleClass="cp-main-page">
+        <!-- ================= HEADER ================= -->
+        <af:panelGroupLayout id="pglHeader" styleClass="cp-header">
+            <af:icon styleClass="header-icon selfservice-icon" id="i1"></af:icon>
+            <af:outputText id="otTitle" value="Self-Service Tools" styleClass="cp-heading"/>
+        </af:panelGroupLayout>                
+        <af:panelGroupLayout styleClass="AFStretchWidth cp-body-wrapper" id="pgl1">
+            <af:panelGroupLayout styleClass="AFStretchWidth" id="pgl2">
+                <af:outputText id="otSubtitle" value="Manage your account, users, addresses and support requests" styleClass="cp-subheading"/>
+            </af:panelGroupLayout>   
+            <!-- ================= TOOL GRID ================= -->
+            <af:panelGroupLayout id="pglTools" styleClass="tools-container">
+                <!-- My Profile -->
+                <af:panelGroupLayout id="pglProfile" styleClass="tool-card">
+                    <af:panelGroupLayout id="pglProfileIcon" styleClass="tool-icon-box my-profile"></af:panelGroupLayout>
+                    <af:panelGroupLayout id="pglProfileText" styleClass="tool-content">
+                        <af:commandLink id="lnkProfile" text="My Profile" styleClass="tool-title" action="#{pageFlowScope.selfServiceBean.openProfile}"/>
+                        <af:outputText id="otProfileDesc" value="View / update details"/>
+                    </af:panelGroupLayout>
+                </af:panelGroupLayout>
+                <!-- Change Password -->
+                <af:panelGroupLayout id="pglPassword" styleClass="tool-card">
+                    <af:panelGroupLayout id="pglPasswordIcon" styleClass="tool-icon-box change-password"></af:panelGroupLayout>
+                    <af:panelGroupLayout id="pglPasswordText" styleClass="tool-content">
+                        <af:commandLink id="lnkPassword"
+                                        text="Change Password"
+                                        action="#{pageFlowScope.selfServiceBean.changePassword}"
+                                        styleClass="tool-title"/>
+                        <af:outputText id="otPasswordDesc"
+                                       value="Update login password"
+                                       styleClass="tool-description"/>
+                    </af:panelGroupLayout>
+                </af:panelGroupLayout>
+                <!-- Manage Users -->
+                <af:panelGroupLayout id="pglUsers" styleClass="tool-card">
+                    <af:panelGroupLayout id="pglUsersIcon" styleClass="tool-icon-box manage-user"></af:panelGroupLayout>
+                    <af:panelGroupLayout id="pglUsersText" styleClass="tool-content">
+                        <af:commandLink id="lnkUsers"
+                                        text="Manage Users"
+                                        action="#{pageFlowScope.selfServiceBean.manageUsers}"
+                                        styleClass="tool-title"/>
+                        <af:outputText id="otUsersDesc" value="Add / remove sub-users"/>
+                    </af:panelGroupLayout>
+                </af:panelGroupLayout>
+                <!-- Delivery Addresses -->
+                <af:panelGroupLayout id="pglAddress" styleClass="tool-card">
+                    <af:panelGroupLayout id="pglAddressIcon" styleClass="tool-icon-box delivery-address"></af:panelGroupLayout>
+                    <af:panelGroupLayout id="pglAddressText" styleClass="tool-content">
+                        <af:commandLink id="lnkAddress"
+                                        text="Delivery Addresses"
+                                        action="#{pageFlowScope.selfServiceBean.deliveryAddresses}"
+                                        styleClass="tool-title"/>
+                        <af:outputText id="otAddressDesc"
+                                       value="Ship-to locations"
+                                       styleClass="tool-description"/>
+                    </af:panelGroupLayout>
+                </af:panelGroupLayout>
+                <!-- Account Statement -->
+                <af:panelGroupLayout id="pglStatement" styleClass="tool-card">
+                    <af:panelGroupLayout id="pglStatementIcon" styleClass="tool-icon-box acc-statement"></af:panelGroupLayout>
+                    <af:panelGroupLayout id="pglStatementText" styleClass="tool-content">
+                        <af:commandLink id="lnkStatement"
+                                        text="Account Statement"
+                                        action="#{pageFlowScope.selfServiceBean.accountStatement}"
+                                        styleClass="tool-title"/>
+                        <af:outputText id="otStatementDesc"
+                                       value="Ledger &amp; outstanding"
+                                       styleClass="tool-description"/>
+                    </af:panelGroupLayout>
+                </af:panelGroupLayout>
+                <!-- Raise a Ticket -->
+                <af:panelGroupLayout id="pglTicket" styleClass="tool-card">
+                    <af:panelGroupLayout id="pglTicketIcon" styleClass="tool-icon-box raise-ticket"></af:panelGroupLayout>
+                    <af:panelGroupLayout id="pglTicketText" styleClass="tool-content">
+                        <af:commandLink id="lnkTicket"
+                                        text="Raise a Ticket"
+                                        action="#{pageFlowScope.selfServiceBean.raiseTicket}"
+                                        styleClass="tool-title"/>
+                        <af:outputText id="otTicketDesc"
+                                       value="Complaints &amp; queries"
+                                       styleClass="tool-description"/>
+                    </af:panelGroupLayout>
+                </af:panelGroupLayout>
+                <!-- FAQs & Help -->
+                <af:panelGroupLayout id="pglFaq" styleClass="tool-card">
+                    <af:panelGroupLayout id="pglFaqIcon" styleClass="tool-icon-box faq"></af:panelGroupLayout>
+                    <af:panelGroupLayout id="pglFaqText" styleClass="tool-content">
+                        <af:commandLink id="lnkFaq"
+                                        text="FAQs &amp; Help"
+                                        action="#{pageFlowScope.selfServiceBean.faqHelp}"
+                                        styleClass="tool-title"/>
+                        <af:outputText id="otFaqDesc"
+                                       value="Guides and videos"
+                                       styleClass="tool-description"/>
+                    </af:panelGroupLayout>
+                </af:panelGroupLayout>
+                <!-- Active Sessions -->
+                <af:panelGroupLayout id="pglSessions" styleClass="tool-card">
+                    <af:panelGroupLayout id="pglSessionsIcon" styleClass="tool-icon-box session"></af:panelGroupLayout>
+                    <af:panelGroupLayout id="pglSessionsText" styleClass="tool-content">
+                        <af:commandLink id="lnkSessions"
+                                        text="Active Sessions"
+                                        action="#{pageFlowScope.selfServiceBean.activeSessions}"
+                                        styleClass="tool-title"/>
+                        <af:outputText id="otSessionsDesc"
+                                       value="Devices signed in"
+                                       styleClass="tool-description"/>
+                    </af:panelGroupLayout>
+                </af:panelGroupLayout>
+            </af:panelGroupLayout>
+        </af:panelGroupLayout>        
+    </af:panelGroupLayout>
+  
+  
+</jsp:root>

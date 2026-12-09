@@ -1,0 +1,199 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<jsp:root xmlns:jsp="http://java.sun.com/JSP/Page" version="2.1" xmlns:af="http://xmlns.oracle.com/adf/faces/rich"
+          xmlns:f="http://java.sun.com/jsf/core">
+
+<af:panelGroupLayout id="pglMain" styleClass="cp-main-page">
+        <!-- ================= HEADER ================= -->
+        <af:panelGroupLayout id="pglHeader" styleClass="cp-header">
+            <af:icon styleClass="header-icon my-profile" id="i1"></af:icon>
+            <af:outputText id="otTitle" value="My Profile" styleClass="cp-heading"/>
+        </af:panelGroupLayout>                
+        <af:panelGroupLayout styleClass="AFStretchWidth cp-body-wrapper" id="pgl1">
+            <af:panelGroupLayout styleClass="AFStretchWidth" id="pgl2">
+                <af:outputText id="otInstruction" value="Please review your details before confirming and saving." styleClass="cp-subheading"/>
+            </af:panelGroupLayout> 
+            <!-- BUSINESS DETAILS -->
+            <af:panelGroupLayout id="pgl12" styleClass="AFStretchWidth review-section container-fluid">
+                <af:outputText id="ot1" value="Business Details" styleClass="review-section-header" />
+                <af:panelGroupLayout styleClass="row">
+                    <af:panelGroupLayout styleClass="col-lg-6 col-md-6 col-sm-12">
+                        <af:panelGroupLayout styleClass="row">
+                            <af:panelGroupLayout styleClass="col-lg-12 col-md-12 col-sm-12">
+                                <af:inputText value="#{bindings.LglNameOfBs.inputValue}" simple="false"
+                                      required="#{bindings.LglNameOfBs.hints.mandatory}"
+                                      columns="#{bindings.LglNameOfBs.hints.displayWidth}"
+                                      maximumLength="#{bindings.LglNameOfBs.hints.precision}"
+                                      shortDesc="#{bindings.LglNameOfBs.hints.tooltip}" id="it1"
+                                      readOnly="true" label="Business Name : " styleClass="input-field">
+                                    <f:validator binding="#{bindings.LglNameOfBs.validator}"/>
+                                </af:inputText>
+                            </af:panelGroupLayout>
+                            <af:panelGroupLayout styleClass="col-lg-12 col-md-12 col-sm-12">
+                                <af:inputText value="#{bindings.CustomerTypeDesc.inputValue}" simple="false"
+                                      required="#{bindings.CustomerTypeDesc.hints.mandatory}"
+                                      columns="#{bindings.CustomerTypeDesc.hints.displayWidth}"
+                                      maximumLength="#{bindings.CustomerTypeDesc.hints.precision}"
+                                      shortDesc="#{bindings.CustomerTypeDesc.hints.tooltip}" id="it14"
+                                      readOnly="true" label="Business Type : " styleClass="input-field">
+                                    <f:validator binding="#{bindings.CustomerTypeDesc.validator}"/>
+                                </af:inputText>
+                            </af:panelGroupLayout>
+                            <af:panelGroupLayout styleClass="col-lg-12 col-md-12 col-sm-12">
+                                <af:inputText value="#{bindings.GstRegNo.inputValue}" simple="false"
+                                      required="#{bindings.GstRegNo.hints.mandatory}"
+                                      columns="#{bindings.GstRegNo.hints.displayWidth}"
+                                      maximumLength="#{bindings.GstRegNo.hints.precision}"
+                                      shortDesc="#{bindings.GstRegNo.hints.tooltip}" id="it2"
+                                      readOnly="true" label="GST Registration No. : " styleClass="input-field">
+                                    <f:validator binding="#{bindings.GstRegNo.validator}"/>
+                                </af:inputText>
+                            </af:panelGroupLayout>
+                            <af:panelGroupLayout styleClass="col-lg-12 col-md-12 col-sm-12">
+                                <af:inputText value="#{bindings.PanNo.inputValue}" simple="false"
+                                      required="#{bindings.PanNo.hints.mandatory}"
+                                      columns="#{bindings.PanNo.hints.displayWidth}"
+                                      maximumLength="#{bindings.PanNo.hints.precision}"
+                                      shortDesc="#{bindings.PanNo.hints.tooltip}" id="it3"
+                                      readOnly="true" label="PAN Number : " styleClass="input-field">
+                                    <f:validator binding="#{bindings.PanNo.validator}"/>
+                                </af:inputText>
+                            </af:panelGroupLayout>
+                        </af:panelGroupLayout>
+                    </af:panelGroupLayout>
+                    <af:panelGroupLayout styleClass="col-lg-6 col-md-6 col-sm-12">
+                        <af:panelGroupLayout styleClass="row">
+                            <af:panelGroupLayout styleClass="col-lg-12 col-md-12 col-sm-12">
+                                <af:inputText value="#{bindings.BillAddressLine1.inputValue}" simple="false"
+                                      required="#{bindings.BillAddressLine1.hints.mandatory}"
+                                      columns="#{bindings.BillAddressLine1.hints.displayWidth}"
+                                      maximumLength="#{bindings.BillAddressLine1.hints.precision}"
+                                      shortDesc="#{bindings.BillAddressLine1.hints.tooltip}" id="it4"
+                                      readOnly="true" label="Business Address : " styleClass="input-field">
+                                    <f:validator binding="#{bindings.BillAddressLine1.validator}"/>
+                                </af:inputText>
+                            </af:panelGroupLayout>
+                            <af:panelGroupLayout styleClass="col-lg-12 col-md-12 col-sm-12">
+                                <af:inputText value="#{bindings.StateName.inputValue}" simple="false"
+                                      required="#{bindings.StateName.hints.mandatory}"
+                                      columns="#{bindings.StateName.hints.displayWidth}"
+                                      maximumLength="#{bindings.StateName.hints.precision}"
+                                      shortDesc="#{bindings.StateName.hints.tooltip}" id="it7"
+                                      readOnly="true" label="State : " styleClass="input-field">
+                                    <f:validator binding="#{bindings.StateName.validator}"/>
+                                </af:inputText>
+                            </af:panelGroupLayout>
+                            <af:panelGroupLayout styleClass="col-lg-12 col-md-12 col-sm-12">
+                                <af:inputText value="#{bindings.CityName.inputValue}" simple="false"
+                                      required="#{bindings.CityName.hints.mandatory}"
+                                      columns="#{bindings.CityName.hints.displayWidth}"
+                                      maximumLength="#{bindings.CityName.hints.precision}"
+                                      shortDesc="#{bindings.CityName.hints.tooltip}" id="it6"
+                                      readOnly="true" label="City : " styleClass="input-field">
+                                    <f:validator binding="#{bindings.CityName.validator}"/>
+                                </af:inputText>
+                            </af:panelGroupLayout>
+                            <af:panelGroupLayout styleClass="col-lg-12 col-md-12 col-sm-12">
+                                <af:inputText value="#{bindings.PinCode.inputValue}" simple="false"
+                                      required="#{bindings.PinCode.hints.mandatory}"
+                                      columns="#{bindings.PinCode.hints.displayWidth}"
+                                      maximumLength="6"
+                                      shortDesc="#{bindings.PinCode.hints.tooltip}" id="it5"
+                                       label="PIN Code : " styleClass="input-field">
+                                    <f:validator binding="#{bindings.PinCode.validator}"/>
+                                </af:inputText>
+                            </af:panelGroupLayout>
+                        </af:panelGroupLayout>
+                    </af:panelGroupLayout>
+                </af:panelGroupLayout>
+            </af:panelGroupLayout>
+            <af:panelGroupLayout id="pgl3" styleClass="AFStretchWidth review-section container-fluid">
+                <af:outputText id="ot2" value="Person Details" styleClass="review-section-header" />
+                <af:panelGroupLayout styleClass="row">
+                    <af:panelGroupLayout styleClass="col-lg-6 col-md-6 col-sm-12">
+                        <af:panelGroupLayout styleClass="row">
+                            <af:panelGroupLayout styleClass="col-lg-12 col-md-12 col-sm-12">
+                                <af:inputText value="#{bindings.Name.inputValue}" simple="false"
+                                      required="#{bindings.Name.hints.mandatory}"
+                                      columns="#{bindings.Name.hints.displayWidth}"
+                                      maximumLength="#{bindings.Name.hints.precision}"
+                                      shortDesc="#{bindings.Name.hints.tooltip}" id="it8"
+                                      readOnly="true" label="Trade Name : " styleClass="input-field">
+                                    <f:validator binding="#{bindings.Name.validator}"/>
+                                </af:inputText>
+                            </af:panelGroupLayout>
+                            <af:panelGroupLayout styleClass="col-lg-12 col-md-12 col-sm-12">
+                                <af:inputText value="#{bindings.LegName.inputValue}" simple="false"
+                                      required="#{bindings.LegName.hints.mandatory}"
+                                      columns="#{bindings.LegName.hints.displayWidth}"
+                                      maximumLength="#{bindings.LegName.hints.precision}"
+                                      shortDesc="#{bindings.LegName.hints.tooltip}" id="it9"
+                                      readOnly="true" label="Legal Name : " styleClass="input-field">
+                                    <f:validator binding="#{bindings.LegName.validator}"/>
+                                </af:inputText>
+                            </af:panelGroupLayout>
+                            <af:panelGroupLayout styleClass="col-lg-12 col-md-12 col-sm-12">
+                                <af:inputText value="#{bindings.Designation.inputValue}" simple="false"
+                                      required="#{bindings.Designation.hints.mandatory}"
+                                      columns="#{bindings.Designation.hints.displayWidth}"
+                                      maximumLength="#{bindings.Designation.hints.precision}"
+                                      shortDesc="#{bindings.Designation.hints.tooltip}" id="it10"
+                                      readOnly="true" label="Designation : " styleClass="input-field">
+                                    <f:validator binding="#{bindings.Designation.validator}"/>
+                                </af:inputText>
+                            </af:panelGroupLayout>
+                        </af:panelGroupLayout>
+                    </af:panelGroupLayout>
+                    <af:panelGroupLayout styleClass="col-lg-6 col-md-6 col-sm-12">
+                        <af:panelGroupLayout styleClass="row">
+                            <af:panelGroupLayout styleClass="col-lg-12 col-md-12 col-sm-12">
+                                <af:inputText value="#{bindings.Mobile.inputValue}" simple="false"
+                                      required="#{bindings.Mobile.hints.mandatory}"
+                                      columns="#{bindings.Mobile.hints.displayWidth}"
+                                      maximumLength="#{bindings.Mobile.hints.precision}"
+                                      shortDesc="#{bindings.Mobile.hints.tooltip}" id="it11"
+                                      readOnly="true" label="Mobile Number : " styleClass="input-field">
+                                    <f:validator binding="#{bindings.Mobile.validator}"/>
+                                </af:inputText>
+                            </af:panelGroupLayout>
+                            <af:panelGroupLayout styleClass="col-lg-12 col-md-12 col-sm-12">
+                                <af:inputText value="#{bindings.Email.inputValue}" simple="false"
+                                      required="#{bindings.Email.hints.mandatory}"
+                                      columns="#{bindings.Email.hints.displayWidth}"
+                                      maximumLength="#{bindings.Email.hints.precision}"
+                                      shortDesc="#{bindings.Email.hints.tooltip}" id="it12"
+                                      readOnly="true" label="Email ID : " styleClass="input-field">
+                                    <f:validator binding="#{bindings.Email.validator}"/>
+                                </af:inputText>
+                            </af:panelGroupLayout>
+                            <af:panelGroupLayout styleClass="col-lg-12 col-md-12 col-sm-12">
+                                <af:inputText value="#{bindings.CustRole.inputValue}" simple="false"
+                                      required="#{bindings.CustRole.hints.mandatory}"
+                                      columns="#{bindings.CustRole.hints.displayWidth}"
+                                      maximumLength="#{bindings.CustRole.hints.precision}"
+                                      shortDesc="#{bindings.CustRole.hints.tooltip}" id="it13"
+                                      readOnly="true" label="Role : " styleClass="input-field">
+                                    <f:validator binding="#{bindings.CustRole.validator}"/>
+                                </af:inputText>
+                            </af:panelGroupLayout>
+                        </af:panelGroupLayout>
+                    </af:panelGroupLayout>
+                </af:panelGroupLayout>
+            </af:panelGroupLayout>
+            
+            <!-- BUTTONS -->
+            <af:panelGroupLayout id="buttons" styleClass="button-row">
+                <af:panelGroupLayout styleClass="button-section"></af:panelGroupLayout>
+                <af:panelGroupLayout id="rightButtons" styleClass="button-section">
+                    <af:commandButton text="Save" id="draftButton" styleClass="common-button"
+                                      actionListener="#{pageFlowScope.ProfileBean.saveProfile}"/>
+                    <af:commandButton text="Next →" id="nextButton" action="next" styleClass="common-button next-button"
+                                      rendered="false"/>
+                    <af:commandButton text="Cancel" id="cancelButton" styleClass="common-button cancel-button" immediate="true"
+                                      action="back"/>
+                </af:panelGroupLayout>
+            </af:panelGroupLayout>
+        </af:panelGroupLayout>
+ </af:panelGroupLayout>
+
+
+</jsp:root>

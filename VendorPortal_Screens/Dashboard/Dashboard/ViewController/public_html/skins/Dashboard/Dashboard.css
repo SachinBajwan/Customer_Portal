@@ -1,0 +1,382 @@
+@charset "UTF-8";
+/**ADFFaces_Skin_File / DO NOT REMOVE**/
+@namespace af "http://xmlns.oracle.com/adf/faces/rich";
+@namespace dvt "http://xmlns.oracle.com/dss/adf/faces";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+*{
+-webkit-box-sizing:border-box !important;
+    -moz-box-sizing:border-box !important;
+    box-sizing:border-box !important;
+}
+
+af|document,
+af|panelGroupLayout::content,
+af|table::content,
+af|column::content,
+af|inputText::content,
+af|inputDate::content,
+af|selectOneChoice::content,
+af|commandButton::content,
+af|outputText::content,
+af|panelFormLayout::content,
+label, span, h1, h2, h3, h4, h5, h6, a, button, link{
+    font-family:'Poppins', sans-serif !important;
+    font-size:12px;
+    line-height:18px;
+}
+af|document,
+af|panelGroupLayout,
+af|table,
+af|column,
+af|inputText,
+af|inputDate,
+af|selectOneChoice,
+af|commandButton,
+af|outputText,
+af|panelFormLayout{
+-webkit-box-sizing:border-box !important;
+    -moz-box-sizing:border-box !important;
+    box-sizing:border-box !important;
+}
+.cp-main-page {
+    width: 100%;
+    height:100vh;
+    background-color: #ffffff;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:10px;
+}
+.cp-body-wrapper{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    flex-direction:column;
+    width:100%;
+    padding:0 15px;
+    gap:5px;
+}
+.cp-header{
+    width:100%;
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    font-size:12px;
+    color:#333333;
+    gap:8px;
+    background:#dff1ff;
+    padding:0;
+}
+.cp-center-page{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+.cp-heading{
+    font-weight:600;
+    font-size:14px;
+    line-height:22px;
+}
+.cp-subheading-wrapper{
+    display:flex;
+    justify-content:flex-start;
+    align-items:flex-start;
+    flex-direction:column;
+}
+.cp-subheading, .cp-subheading-bold {
+    color: #7c8796;
+    display: block;
+    padding:5px 0 0;
+}
+.cp-subheading-bold{
+    font-weight:700;
+}
+/* Greeting & Typography */
+.welcome-title { font-size: 22px; font-weight: 600; color: #12223c; }
+.welcome-subtitle { font-size: 12px; color: #666666; margin-top: 4px; display: block; }
+
+/* Metrics Container Grid */
+.metrics-container { 
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+.metric-card {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 15px;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    flex: 1 1 calc(25% - 30px);
+    min-width: 0;
+    box-sizing: border-box;
+}
+.metric-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+}
+.metric-card.blue::before { background-color: #2b6cb0; }
+.metric-card.orange::before { background-color: #dd6b20; }
+.metric-card.green::before { background-color: #38a169; }
+.metric-card.red::before { background-color: #e53e3e; }
+
+.metric-title { font-size: 12px; color: #666666; display: block; margin-bottom: 8px; }
+.metric-card.blue .metric-value { color: #2b6cb0; font-size: 22px; font-weight: bold; }
+.metric-card.orange .metric-value { color: #dd6b20; font-size: 22px; font-weight: bold; }
+.metric-card.green .metric-value { color: #38a169; font-size: 22px; font-weight: bold; }
+.metric-card.red .metric-value { color: #e53e3e; font-size: 22px; font-weight: bold; }
+
+/* Action Buttons Row */
+.action-buttons { margin-bottom: 25px; }
+
+/* Dashboard Two-Column Grid */
+.dashboard-grid { width: 100%; border-spacing: 20px 0; }
+.panel {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 15px;
+    vertical-align: top;
+}
+.panel-title { font-size: 14px; font-weight: 600; color: #12223c; display: block; margin-bottom: 12px; }
+
+/* Table and Pills */
+.data-table { width: 100%; }
+.status-pill {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+}
+.status-intransit { background-color: #e2e8f0; color: #4a5568; }
+.status-delivered { background-color: #c6f6d5; color: #22543d; }
+.status-approved { background-color: #c6f6d5; color: #22543d; }
+.status-pending { background-color: #feebc8; color: #744210; }
+
+/* Alerts */
+.alert-list { border: none; background: transparent; }
+.alert-item { border-bottom: 1px solid #f0f0f0; padding: 8px 0; }
+.alert-desc { color: #333333; font-size: 12px; display: block; margin-bottom: 2px; }
+.alert-time { color: #666666; font-size: 11px; display: block; }
+.alert-footer { margin-top: 15px; }
+
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+.button-row {
+    width: 100%;
+    margin-top: 45px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rightButtons {
+    align-items: center;
+}
+
+.back-button {
+    min-width: 190px;
+    height: 44px;
+
+    background: #347bbb;
+    color: white;
+
+    border: 2px solid #347bbb;
+    border-radius: 5px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    margin-left: 20px;
+}
+
+.draft-button {
+    min-width: 190px;
+    height: 44px;
+
+    background: white;
+    color: #2874b9;
+
+    border: 2px solid #347bbb;
+    border-radius: 5px;
+
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.next-button {
+    min-width: 190px;
+    height: 44px;
+
+    background: #347bbb;
+    color: white;
+
+    border: 2px solid #347bbb;
+    border-radius: 5px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    margin-left: 20px;
+}
+
+.cancel-button {
+    min-width: 190px;
+    height: 44px;
+
+    background: white;
+    color: #2874b9;
+
+    border: 2px solid #347bbb;
+    border-radius: 5px;
+
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+.draft-button {
+    min-width: 190px;
+    height: 44px;
+
+    background: white;
+    color: #2874b9;
+
+    border: 2px solid #347bbb;
+    border-radius: 5px;
+
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/*---- Recent Orders Table -------*/
+
+/* Main card */
+.recent-orders-card {
+    border: 1px solid #b9c3cf;
+    border-radius: 5px;
+    padding: 10px;
+    background: #ffffff;
+    width: 500px;
+    box-sizing: border-box;
+}
+
+/* Title */
+.recent-orders-wrapper{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+.recent-orders-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1d3557;
+}
+
+.recent-orders-wrapper af|table {
+    width:100% !important;
+    display:block !important;
+    min-width:100%;
+    border: 1px solid #c7cdd5;
+}
+.recent-orders-wrapper af|table table{
+    width:100% !important;
+    table-layout:fixed;
+}
+af|table af|column::column-header-cell{
+    height:20px;
+    color:#2c3746;
+    text-align:center;
+    font-size:11px !important;
+    font-family:'Poppins', sans-serif !important;
+    font-weight:bold;
+    background-image:none; 
+    background-color:#EFF6FF;
+    vertical-align:middle;
+    border-bottom-width:3px !important;
+    border-bottom-color:#99b9e2 !important;
+    padding:3px 6px !important;
+}
+af|table af|column::column-header-cell span{
+    font-size:12px !important;
+}
+af|table th:first-child {
+    border-left:0 !important;
+}
+af|table th:last-child {
+    border-right:0 !important;
+}
+af|table af|column::column-header-cell span{
+    font-weight:500;
+}
+af|table af|column::data-cell{
+    background-color:#ffffff;
+    padding:3px 6px !important;
+    font-family:'Poppins', sans-serif !important;
+    position:relative;
+    border-right-color:#fff !important;
+}
+af|table td:last-child{
+    border-right:0 !important;
+}
+
+/* Order number */
+.order-no {
+    font-size: 11px;
+    color: #263746;
+}
+
+/* Date */
+.order-date {
+    font-size: 11px;
+    color: #263746;
+}
+
+/* Amount */
+.order-amount {
+    font-size: 11px;
+    color: #263746;
+}
+
+/* Status common */
+.status-badge {
+    display: inline-block;
+    min-width: 70px;
+    text-align: center;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* In Transit */
+.status-transit {
+    background-color: #d9e9f5;
+    color: #3682b8;
+}
+
+/* Delivered */
+.status-delivered {
+    background-color: #dcefdc;
+    color: #3b8c42;
+}
+
+/* Approved */
+.status-approved {
+    background-color: #dcefdc;
+    color: #3b8c42;
+}
+
+/* Pending */
+.status-pending {
+    background-color: #ffe3cc;
+    color: #ef812c;
+}
