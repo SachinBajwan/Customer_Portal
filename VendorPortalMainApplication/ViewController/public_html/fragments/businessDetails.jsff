@@ -112,7 +112,8 @@
                                                   columns="#{bindings.LglNameOfBs.hints.displayWidth}"
                                                   maximumLength="#{bindings.LglNameOfBs.hints.precision}"
                                                   shortDesc="#{bindings.LglNameOfBs.hints.tooltip}" id="it1"
-                                                  required="true" styleClass="input-field">
+                                                  required="true" styleClass="input-field" autoSubmit="true"
+                                                  valueChangeListener="#{LoginBean.TradeNameVce}">
                                         <f:validator binding="#{bindings.LglNameOfBs.validator}"/>
                                     </af:inputText>
                                 </af:panelGroupLayout>
@@ -137,6 +138,7 @@
                                                                   required="true" binding="#{LoginBean.bindState}"
                                                                   autoSubmit="true" styleClass="input-field">
                                         <f:validator binding="#{bindings.StateName.validator}"/>
+                                        <af:autoSuggestBehavior suggestedItems="#{bindings.StateName.suggestedItems}"/>
                                     </af:inputComboboxListOfValues>
                                 </af:panelGroupLayout>
                                 <af:panelGroupLayout styleClass="col-lg-3 col-md-6 col-sm-12">
@@ -150,6 +152,7 @@
                                                       required="true" disabled="#{bindings.StateName.inputValue == null}"
                                                       binding="#{LoginBean.bindCity}" styleClass="input-field">
                           <f:validator binding="#{bindings.CityName.validator}"/>
+                          <af:autoSuggestBehavior suggestedItems="#{bindings.CityName.suggestedItems}"/>
                         </af:inputComboboxListOfValues>
                     </af:panelGroupLayout>
                                 <af:panelGroupLayout id="pgl6" styleClass="col-lg-3 col-md-6 col-sm-12">
@@ -162,6 +165,7 @@
                                                                   shortDesc="#{bindings.DistrictName.hints.tooltip}"
                                                                   styleClass="input-field" required="true">
                                         <f:validator binding="#{bindings.DistrictName.validator}"/>
+                                        <af:autoSuggestBehavior suggestedItems="#{bindings.DistrictName.suggestedItems}"/>
                                     </af:inputComboboxListOfValues>
                                 </af:panelGroupLayout>
                                 <af:panelGroupLayout styleClass="col-lg-3 col-md-6 col-sm-12" visible="false">
@@ -188,9 +192,11 @@
                                                   maximumLength="#{bindings.BillAddressLine1.hints.precision}"
                                                   shortDesc="#{bindings.BillAddressLine1.hints.tooltip}" id="it5"
                                                   autoSubmit="true" binding="#{LoginBean.bindAddress}" required="true"
-                                                  rows="2" styleClass="input-field">
+                                                  rows="2" styleClass="input-field"
+                                                  valueChangeListener="#{LoginBean.billAddressVce}">
                                         <f:validator binding="#{bindings.BillAddressLine1.validator}"/>
                                     </af:inputText>
+                       
                                 </af:panelGroupLayout>
                                 <af:panelGroupLayout styleClass="col-lg-6 col-md-6 col-sm-12" id="pgl11">
                                     <af:inputText value="#{bindings.BillAddressLine2.inputValue}"
@@ -202,6 +208,10 @@
                                                   rows="2" styleClass="input-field">
                                         <f:validator binding="#{bindings.BillAddressLine2.validator}"/>
                                     </af:inputText>
+                                </af:panelGroupLayout>
+                                <af:panelGroupLayout id="pgl12" styleClass="col-lg-6 col-md-6 col-sm-12">
+                                    <af:outputText id="otCounter" partialTriggers="it5" value="#{LoginBean.counterText}"
+                                                   styleClass="#{pageFlowScope.addressCounterBean.limitReached ? 'address-counter-limit' : 'address-counter-normal'}"/>
                                 </af:panelGroupLayout>
                                 <af:panelGroupLayout styleClass="col-lg-3 col-md-6 col-sm-12" visible="false">
                         <af:inputText value="#{bindings.City.inputValue}" label="#{bindings.City.hints.label}"

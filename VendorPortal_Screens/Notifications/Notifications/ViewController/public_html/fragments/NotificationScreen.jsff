@@ -36,7 +36,7 @@
                                   styleClass="filter-button"/>
                 <af:outputText id="unreadBadge"
                                value="#{pageFlowScope.notificationBean.unreadCount}"
-                               styleClass="unread-badge"/>
+                               styleClass="unread-badge" rendered="false"/>
             </af:panelGroupLayout>
             <af:commandLink id="markAll"
                             text="Mark all as read"

@@ -62,7 +62,8 @@
                         </af:panelGroupLayout>
                     </f:facet>
                     <f:facet name="navigate">
-                        <af:panelBox text="PanelBox1" id="pb1" showHeader="never" showDisclosure="false" styleClass="side-navbar">
+                        <af:panelBox text="PanelBox1" id="pb1" showHeader="never" showDisclosure="false"
+                                     styleClass="side-navbar">
                             <f:facet name="toolbar"/>
                            <af:panelGroupLayout id="pt_menu_list" styleClass="sidebar-menu"
                                                 binding="#{pageFlowScope.MainWorkareaBean.sidebarMenu}">

@@ -231,7 +231,7 @@ public class MainWorkareaBean implements Serializable {
     }
 
     // Open Document from Tree Menu
-    public void documentOpenAL(ActionEvent ace) {
+    public void documentOpenAL(ActionEvent ace) {        
         navMode = NAVIGATEFROMMAINTREE;
         String tfName =
             (String) (ace.getComponent().getAttributes().get("TaskFlowName") != null ?
@@ -297,7 +297,7 @@ public class MainWorkareaBean implements Serializable {
         
         if (sidebarMenu != null) {
             AdfFacesContext.getCurrentInstance().addPartialTarget(sidebarMenu);
-        }
+        }        
     }
 
 
@@ -307,7 +307,7 @@ public class MainWorkareaBean implements Serializable {
         RichPanelSplitter ps = (RichPanelSplitter) TermsADFUtils.findComponentInRoot("pt_ps1");
         //System.err.println("ps.isCollapsed(): " + ps.isCollapsed());
         if (ps != null) {
-            ps.setCollapsed(true);
+            ps.setCollapsed(false);
         } else {
             log.info("Panel Splitter not found");
             //System.err.println("Panel Splitter not found");
@@ -930,4 +930,5 @@ public class MainWorkareaBean implements Serializable {
     public RichPanelGroupLayout getSidebarMenu() {
         return sidebarMenu;
     }
+
 }

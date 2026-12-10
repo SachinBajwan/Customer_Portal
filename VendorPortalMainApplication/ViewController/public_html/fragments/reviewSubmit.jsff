@@ -243,7 +243,8 @@
                                   action="#{LoginBean.ReviewBack}"/>
                 </af:panelGroupLayout>
                 <af:panelGroupLayout id="rightButtons" styleClass="button-section">
-                    <af:commandButton text="Save" id="draftButton" styleClass="common-button next-button"
+                        <af:button text="Print" id="b2" styleClass="common-button next-button"/>
+                        <af:commandButton text="Save" id="draftButton" styleClass="common-button next-button"
                                       actionListener="#{LoginBean.saveNewRegistration}"/>
                     <af:commandButton text="Next →" id="nextButton" action="next" styleClass="common-button next-button"
                                       rendered="false"/>

@@ -117,7 +117,7 @@ where s.name is not null and s.code is not null order by 1 asc]]></SQLQuery>
       <CustomProperties>
         <Property
           Name="autoExecute"
-          Value="false"/>
+          Value="true"/>
         <Property
           Name="mode"
           Value="Basic"/>
@@ -129,7 +129,7 @@ where s.name is not null and s.code is not null order by 1 asc]]></SQLQuery>
           Value="true"/>
         <Property
           Name="displayOperators"
-          Value="InAdvancedMode"/>
+          Value="Never"/>
       </CustomProperties>
     </Properties>
     <ViewCriteriaRow

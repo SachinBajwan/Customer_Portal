@@ -4317,4 +4317,31 @@ public class LoginBean implements Serializable {
     }
 
 
+    public void TradeNameVce(ValueChangeEvent vce) {
+        vce.getComponent().processUpdates(FacesContext.getCurrentInstance());
+        Row row = (Row) ADFBeanUtils.evaluateEL("#{bindings.PortalVendorRegdVO1Iterator.currentRow}");
+        row.setAttribute("LegName", vce.getNewValue().toString());
+    }
+    
+    private static final int MAX_CHARS = 100;
+    private String address = "";
+    private int charCount = 0;
+    
+    public String getCounterText() {
+            if (charCount >= MAX_CHARS) {
+                return charCount + " / " + MAX_CHARS + " characters \u2013 limit reached";
+            }
+            return charCount + " / " + MAX_CHARS + " characters";
+        }
+
+    public void billAddressVce(ValueChangeEvent vce) {
+        vce.getComponent().processUpdates(FacesContext.getCurrentInstance());
+        Object newVal = vce.getNewValue();
+                String text = (newVal != null) ? newVal.toString() : "";
+                if (text.length() > MAX_CHARS) {
+                    text = text.substring(0, MAX_CHARS);
+                }
+                this.address = text;
+                this.charCount = text.length();
+    }
 }
