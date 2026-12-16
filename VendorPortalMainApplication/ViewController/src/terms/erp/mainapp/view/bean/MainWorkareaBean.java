@@ -57,6 +57,10 @@ import terms.erp.mainapp.model.helper.TermsParam;
 import terms.erp.mainapp.view.utils.DBConfiguration;
 import terms.erp.mainapp.view.utils.TermsADFUtils;
 
+import javax.annotation.PostConstruct;
+import javax.faces.context.FacesContext;
+import java.util.HashMap;
+
 
 public class MainWorkareaBean implements Serializable {
     private String defaultRegionTF = "/WEB-INF/DefaultRegionFlow.xml#DefaultRegionFlow";
@@ -89,6 +93,7 @@ public class MainWorkareaBean implements Serializable {
 
 
     public MainWorkareaBean() {
+        loadDefaultDashboard();
     }
     private static final ADFLogger log = ADFLogger.createADFLogger(MainWorkareaBean.class);
 
@@ -228,6 +233,31 @@ public class MainWorkareaBean implements Serializable {
 //            this.setParameterMap(this.getParameterMap());
             collapsedPanelSplitter();
         }
+    }
+    
+    
+    private String dynamicTaskFlowId1;
+    
+    public void loadDefaultDashboard() {
+
+        String dashboardTaskFlow =
+            "/WEB-INF/bspl/dashboard/ui/flow/DashboardTF.xml#DashboardTF";
+
+        // Set Dashboard as the default task flow
+        if (dynamicTaskFlowId1 == null ||
+            dynamicTaskFlowId1.trim().length() == 0) {
+
+            setDynamicTaskFlowId1(dashboardTaskFlow);
+        }
+
+        // Set Dashboard as the active menu
+        FacesContext.getCurrentInstance()
+                    .getExternalContext()
+                    .getSessionMap()
+                    .put("activeMenu", "DASHBOARD");
+
+        log.info("|loadDefaultDashboard| Default Dashboard task flow: "
+                 + dynamicTaskFlowId1);
     }
 
     // Open Document from Tree Menu
