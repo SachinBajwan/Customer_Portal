@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<jsp:root xmlns:jsp="http://java.sun.com/JSP/Page" version="2.1" xmlns:af="http://xmlns.oracle.com/adf/faces/rich"
+          xmlns:f="http://java.sun.com/jsf/core">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <af:pageTemplateDef var="attrs" definition="private">
+        <af:xmlContent>
+            <component xmlns="http://xmlns.oracle.com/adf/faces/rich/component">
+                <description/>
+                <display-name>MainWorkTemplate</display-name>
+                <facet>
+                    <facet-name>header</facet-name>
+                </facet>
+                <facet>
+                    <facet-name>main</facet-name>
+                </facet>
+                <facet>
+                    <facet-name>navigate</facet-name>
+                </facet>
+            </component>
+        </af:xmlContent>
+        <af:panelGroupLayout id="pt_pgl2" styleClass="AFStretchWidth landing-wrapper">
+            <af:facetRef facetName="header"/>
+            <af:panelSplitter orientation="horizontal" splitterPosition="230" id="pt_ps1" styleClass="mySplitter">
+                <f:facet name="first">
+                    <af:facetRef facetName="navigate"/>
+                </f:facet>
+                <f:facet name="second">
+                    <af:panelStretchLayout id="pt_db2" styleClass="formPanelBody">
+                        <f:facet name="center">
+                            <af:panelStretchLayout id="pt_pgl1">
+                                <f:facet name="center">
+                                    <af:facetRef facetName="main"/>
+                                </f:facet>
+                                <f:facet name="start"/>
+                                <f:facet name="end"/>
+                                <f:facet name="top"/>
+                                <f:facet name="bottom"/>
+                            </af:panelStretchLayout>
+                        </f:facet>
+                    </af:panelStretchLayout>
+                </f:facet>
+            </af:panelSplitter>
+        </af:panelGroupLayout>
+    </af:pageTemplateDef>
+</jsp:root>

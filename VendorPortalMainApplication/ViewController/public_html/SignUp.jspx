@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<jsp:root xmlns:jsp="http://java.sun.com/JSP/Page" version="2.1" xmlns:f="http://java.sun.com/jsf/core"
+          xmlns:af="http://xmlns.oracle.com/adf/faces/rich" xmlns:h="http://java.sun.com/jsf/html">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <f:view>
+        <af:document title="SignUp.jspx" id="d1">
+            <f:facet name="metaContainer">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+                <af:resource type="css" source="/resource/css/bootstrap.min.css"/>
+                <af:resource type="css" source="/resource/css/customerOnboarding.css"/>
+            </f:facet>
+            <af:messages id="m1"/>
+            <af:form id="f1" usesUpload="true" visible= "#{pageFlowScope.sign ne null}">
+                <af:panelGroupLayout id="main" styleClass="onboarding-page">
+                    <af:panelGroupLayout id="pgl5" styleClass="signup-header">
+                        <af:panelGroupLayout styleClass="brand-row">
+                            <af:outputText value="CP" styleClass="brand-logo"/>
+                            <af:outputText value="CUSTOMER PORTAL" styleClass="brand-name"/>                        
+                        </af:panelGroupLayout>
+                    </af:panelGroupLayout>   
+                    <af:panelGroupLayout styleClass="step-content-main">
+                        <af:panelGroupLayout id="content" styleClass="step-content">
+                            <af:region value="#{bindings.CustomerOnboardTF1.regionModel}" id="r1">                            
+                            </af:region>
+                        </af:panelGroupLayout>
+                    </af:panelGroupLayout>
+                </af:panelGroupLayout>         
+            </af:form>
+        </af:document>
+    </f:view>
+</jsp:root>
