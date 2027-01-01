@@ -170,6 +170,15 @@
                     </af:panelGroupLayout>
                 </af:dialog>
             </af:popup>
+            
+            <af:popup childCreation="deferred" autoCancel="disabled" id="p2"
+                      binding="#{pageFlowScope.DocsUplaodBean.bindDupDocPop}">
+                        <af:dialog id="d2" type="none"
+                                   title="Duplicate Document. This document has already been added.">
+                            <f:facet name="buttonBar"/>
+                        </af:dialog>
+                    </af:popup>
+                    
                 </af:panelGroupLayout>
            </af:panelGroupLayout>
             <!-- BUTTONS -->

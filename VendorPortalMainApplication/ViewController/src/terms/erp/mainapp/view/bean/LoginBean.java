@@ -4316,7 +4316,7 @@ public class LoginBean implements Serializable {
         if (session != null) {
             String expectedCaptcha = (String) session.getAttribute("SESSION_CAPTCHA");
 
-            if (expectedCaptcha != null && expectedCaptcha.equalsIgnoreCase(verificationCode)) {
+            if (expectedCaptcha != null && expectedCaptcha.equals(verificationCode)) {
                 captchaVerified = true;
                 //                context.addMessage(null,
                 //                                   new FacesMessage(FacesMessage.SEVERITY_INFO, "Success",

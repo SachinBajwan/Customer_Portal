@@ -2,14 +2,22 @@ package view.bspl.docs.bean;
 
 import adf.utils.bean.ADFBeanUtils;
 
+import javax.el.ELContext;
+import javax.el.ExpressionFactory;
+import javax.el.ValueExpression;
+
+import javax.faces.application.Application;
 import javax.faces.application.FacesMessage;
 import javax.faces.context.FacesContext;
 import javax.faces.event.ActionEvent;
 import javax.faces.event.ValueChangeEvent;
 
+import model.bspl.docs.services.DocumentAMImpl;
+
 import oracle.adf.model.BindingContext;
 import oracle.adf.model.binding.DCBindingContainer;
 import oracle.adf.model.binding.DCIteratorBinding;
+import oracle.adf.view.rich.component.rich.RichPopup;
 import oracle.adf.view.rich.component.rich.input.RichInputFile;
 import oracle.adf.view.rich.context.AdfFacesContext;
 import oracle.adf.view.rich.util.ResetUtils;
@@ -27,13 +35,60 @@ import org.apache.myfaces.trinidad.model.UploadedFile;
 
 public class DocsUplaodBean {
     private RichInputFile bindInputFile;
+    private RichPopup bindDupDocPop;
 
     public DocsUplaodBean() {
     }
 
 
+    private DocumentAMImpl getAm() {
+        ELContext elContext = null;
+        ValueExpression valueExp = null;
+        // logger.info("start:getAm()");
+        try {
+            FacesContext fc = FacesContext.getCurrentInstance();
+            Application app = fc.getApplication();
+            ExpressionFactory elFactory = app.getExpressionFactory();
+            elContext = fc.getELContext();
+            valueExp =
+                elFactory.createValueExpression(elContext, "#{data.DocumentAMDataControl.dataProvider}",
+                                                Object.class);
+        } catch (Exception e) {
+            //            System.out.println("Error Occured:-" + e);
+            //logger.error("getAm():" + e);
+        }
+        // logger.info("finish:getAm()");
+        return (DocumentAMImpl) valueExp.getValue(elContext);
+    }
+    
+    
+
+    public boolean isDocumentExists(String fileName) {
+        ViewObject vo = getAm().getPortalDocAttachRefDtlVO2();
+        RowSetIterator rsi = vo.createRowSetIterator(null);
+        try {
+            while (rsi.hasNext()) {
+                Row row = rsi.next();
+                String existingFileName = (String) row.getAttribute("DocFileName");
+
+                if (existingFileName != null &&
+                    existingFileName.equalsIgnoreCase(fileName)) {
+                    return true;
+                }
+            }
+        } finally {
+            rsi.closeRowSetIterator();
+        }
+        return false;
+    }
+
     public void uploadDocs(ValueChangeEvent vce) {
         UploadedFile fileVal = (UploadedFile) vce.getNewValue();
+        if (isDocumentExists(fileVal.getFilename())) {
+        RichPopup.PopupHints hints = new RichPopup.PopupHints();
+        getBindDupDocPop().show(hints);
+        return;
+        }
         OperationBinding op = null;
         if (vce.getNewValue() != null) {
             op = adf.utils.bean.ADFBeanUtils.findOperation("chkDupFile");
@@ -110,5 +165,13 @@ public class DocsUplaodBean {
 
     public RichInputFile getBindInputFile() {
         return bindInputFile;
+    }
+
+    public void setBindDupDocPop(RichPopup bindDupDocPop) {
+        this.bindDupDocPop = bindDupDocPop;
+    }
+
+    public RichPopup getBindDupDocPop() {
+        return bindDupDocPop;
     }
 }
