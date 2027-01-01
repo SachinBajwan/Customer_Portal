@@ -21,7 +21,6 @@
     PrimaryKey="true">
     <TransientExpression
       Name="ExpressionScript"
-      trustMode="trusted"
       CodeSourceName="OrderHeaderEORow"/>
   </Attribute>
   <Attribute
@@ -57,7 +56,9 @@
     SQLType="VARCHAR"
     Type="java.lang.String"
     ColumnType="VARCHAR2"
-    TableName="ORDER_HEADER">
+    TableName="ORDER_HEADER"
+    IsNotNull="true"
+    DefaultValue="0">
     <DesignTime>
       <Attr Name="_DisplaySize" Value="30"/>
     </DesignTime>
@@ -114,6 +115,18 @@
     AssociationOtherEnd="model.bspl.orders.entities.association.FkOrderDetailHeaderAssoc.OrderHeaderEO"
     Type="oracle.jbo.RowIterator"
     IsUpdateable="false"/>
+  <Key
+    Name="OrderHeaderPoNoCheck">
+    <DesignTime>
+      <Attr Name="_isNotNull" Value="true"/>
+      <Attr Name="_checkCondition" Value='"PO_NO" IS NOT NULL'/>
+      <Attr Name="_isCheck" Value="true"/>
+      <Attr Name="_DBObjectName" Value="ORDER_HEADER_PO_NO_CHECK"/>
+    </DesignTime>
+    <AttrArray Name="Attributes">
+      <Item Value="model.bspl.orders.entities.OrderHeaderEO.PoNo"/>
+    </AttrArray>
+  </Key>
   <Key
     Name="SysC00101359"
     PrimaryKey="true">

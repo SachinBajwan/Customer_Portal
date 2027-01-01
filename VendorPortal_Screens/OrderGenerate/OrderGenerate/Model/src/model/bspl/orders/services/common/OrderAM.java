@@ -11,5 +11,7 @@ public interface OrderAM extends ApplicationModule {
     String setOrderHdr();
 
     String getOrders();
+
+    String PopulatePoDetails();
 }
 

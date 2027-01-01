@@ -29,8 +29,10 @@
                     <af:inputText value="#{bindings.Address.inputValue}" label="#{bindings.Address.hints.label}" columns="#{bindings.Address.hints.displayWidth}"
                                 maximumLength="#{bindings.Address.hints.precision}"
                                 shortDesc="#{bindings.Address.hints.tooltip}" id="it2" rows="1"
-                                requiredMessageDetail="Please select Ship-To-Address" required="true" styleClass="input-field">
+                                requiredMessageDetail="Please select Ship-To-Address" required="true" styleClass="input-field"
+                                  autoSubmit="true">
                         <f:validator binding="#{bindings.Address.validator}"/>
+                        <af:autoSuggestBehavior suggestedItems="#{pageFlowScope.OrderBean.getShipAddressSuggestions}"/>
                     </af:inputText>
                 </af:panelGroupLayout>
                 <af:panelGroupLayout styleClass="col-lg-3 col-md-6 col-sm-12">
@@ -47,7 +49,7 @@
                     <af:inputText value="#{bindings.PoNo.inputValue}" label="#{bindings.PoNo.hints.label}" columns="#{bindings.PoNo.hints.displayWidth}"
                                 maximumLength="#{bindings.PoNo.hints.precision}" shortDesc="#{bindings.PoNo.hints.tooltip}"
                                 id="it3" required="true"
-                                requiredMessageDetail="Please select PO No." styleClass="input-field">
+                                requiredMessageDetail="Please select PO No." styleClass="input-field" disabled="true">
                         <f:validator binding="#{bindings.PoNo.validator}"/>
                     </af:inputText>
                 </af:panelGroupLayout>
@@ -55,10 +57,11 @@
         </af:panelGroupLayout>    
         <!-- 3. Product Search & Action Bar -->
         <af:panelGroupLayout id="co_pgl_actions" styleClass="search-action-bar">
-          <af:panelGroupLayout id="co_pgl_btns">
+          <af:panelGroupLayout id="co_pgl_btns" layout="horizontal">
             <af:button text="+ Add Item" id="co_b1" styleClass="common-button add-button"
                        actionListener="#{pageFlowScope.OrderBean.createDtl}"/>
-            <af:button text="Upload Excel" id="co_b2" styleClass="btn btn-outline" rendered="false"/>
+                    <af:button text="Populate" id="b1" actionListener="#{pageFlowScope.OrderBean.populateOrders}"/>
+                    <af:button text="Upload Excel" id="co_b2" styleClass="btn btn-outline" rendered="false"/>
           </af:panelGroupLayout>
         </af:panelGroupLayout>
         <!-- 4. Order Items Data Table -->
@@ -199,7 +202,8 @@
               </af:inputText>
             </af:column>
             <af:column headerText="Delete" id="c11" width="50" align="center">
-              <af:commandLink text="✕" id="co_cl_del" actionListener="#{pageFlowScope.OrderBean.onDeleteItem}"/>
+              <af:commandLink text="✕" id="co_cl_del" actionListener="#{pageFlowScope.OrderBean.onDeleteItem}"
+                              immediate="true"/>
             </af:column>
           </af:table>
         </af:panelCollection>
@@ -226,7 +230,8 @@
                         <af:panelGroupLayout styleClass="detail-wrapper">
                             <af:panelGroupLayout styleClass="detail-row" id="co_sr1">
                                 <af:outputText value="Sub-total" id="co_sot1"/>
-                                <af:outputText id="ot1" value="#{pageFlowScope.OrderBean.subTotal}" partialTriggers="t1"
+                                <af:outputText id="ot1" value="#{pageFlowScope.OrderBean.subTotal}"
+                                               partialTriggers="co_pgl_table:t1"
                                                  binding="#{pageFlowScope.OrderBean.bindSubTotal}">
                                     <af:convertNumber groupingUsed="false" pattern="#{bindings.SubTotal.format}"/>
                                 </af:outputText>
@@ -234,7 +239,7 @@
                             <af:panelGroupLayout styleClass="detail-row" id="co_sr6">
                                 <af:outputText value="GST Amount" id="co_sot3"/>
                                 <af:outputText id="ot2" binding="#{pageFlowScope.OrderBean.gstTotal}"
-                                             partialTriggers="t1" value="#{pageFlowScope.OrderBean.gstAmountTotal}">
+                                             partialTriggers="co_pgl_table:t1" value="#{pageFlowScope.OrderBean.gstAmountTotal}">
                                     <af:convertNumber groupingUsed="false" pattern="#{bindings.Cgst.format}"/>
                                 </af:outputText>
                             </af:panelGroupLayout>
@@ -242,7 +247,7 @@
                                 <af:outputText value="CGST 9%" id="ot5"/>
                                 <af:outputText id="ot6"
                                                  value="#{pageFlowScope.OrderBean.cgst}" binding="#{pageFlowScope.OrderBean.bindCgst}"
-                                                 partialTriggers="t1">
+                                                 partialTriggers="co_pgl_table:t1">
                                     <af:convertNumber groupingUsed="false" pattern="#{bindings.Cgst.format}"/>
                                 </af:outputText>
                             </af:panelGroupLayout>
@@ -250,7 +255,7 @@
                                 <af:outputText value="SGST 9%" id="co_sot5"/>
                                 <af:outputText id="ot3"
                                              value="#{pageFlowScope.OrderBean.sgst}" binding="#{pageFlowScope.OrderBean.bindSgst}"
-                                             partialTriggers="t1">
+                                             partialTriggers="co_pgl_table:t1">
                                     <af:convertNumber groupingUsed="false" pattern="#{bindings.Sgst.format}"/>
                                 </af:outputText>
                             </af:panelGroupLayout>
@@ -262,7 +267,7 @@
                             <af:panelGroupLayout styleClass="detail-row" id="co_sr5">
                                 <af:outputText value="Grand Total" id="co_sot9" styleClass="grand-total-label"/>
                                 <af:outputText id="ot4" styleClass="grand-total-value" value="#{pageFlowScope.OrderBean.grandTotal}"
-                                             binding="#{pageFlowScope.OrderBean.bindGrandTotal}" partialTriggers="t1">
+                                             binding="#{pageFlowScope.OrderBean.bindGrandTotal}" partialTriggers="co_pgl_table:t1">
                                     <af:convertNumber groupingUsed="false" pattern="#{bindings.TotalAmount.format}"/>
                                 </af:outputText>
                             </af:panelGroupLayout>
@@ -286,6 +291,57 @@
             </f:facet>
           </af:panelGroupLayout>
         </af:panelGroupLayout>
-    </af:panelGroupLayout>
+            <af:popup childCreation="deferred" autoCancel="disabled" id="p1"
+                      binding="#{pageFlowScope.OrderBean.bindPoPopup}">
+                <af:dialog id="d1" title="Select Order to Populate" type="none">
+                    <f:facet name="buttonBar"/>
+                    <af:table value="#{bindings.SearchOrderHeaderVO1.collectionModel}" var="row"
+                              rows="#{bindings.SearchOrderHeaderVO1.rangeSize}"
+                              emptyText="#{bindings.SearchOrderHeaderVO1.viewable ? 'No data to display.' : 'Access Denied.'}"
+                              rowBandingInterval="0"
+                              selectedRowKeys="#{bindings.SearchOrderHeaderVO1.collectionModel.selectedRow}"
+                              selectionListener="#{bindings.SearchOrderHeaderVO1.collectionModel.makeCurrent}"
+                              rowSelection="single" fetchSize="#{bindings.SearchOrderHeaderVO1.rangeSize}"
+                              filterModel="#{bindings.SearchOrderHeaderVO1Query.queryDescriptor}" filterVisible="true"
+                              queryListener="#{bindings.SearchOrderHeaderVO1Query.processQuery}" varStatus="vs" id="t2">
+                        <af:column id="c16" width="10" headerText="Select">
+                            <af:button id="b2" text="Select PO"
+                                       actionListener="#{pageFlowScope.OrderBean.populatePoDtl}"/>
+                        </af:column>
+                        <af:column sortProperty="#{bindings.SearchOrderHeaderVO1.hints.PoNo.name}" filterable="true"
+                                   sortable="true" headerText="Order No."
+                                   id="c13" width="60">
+                            <af:outputText value="#{row.PoNo}"
+                                           shortDesc="#{bindings.SearchOrderHeaderVO1.hints.PoNo.tooltip}" id="ot8"/>
+                        </af:column>
+                        <af:column sortProperty="#{bindings.SearchOrderHeaderVO1.hints.OrderDate.name}"
+                                   filterable="true" sortable="true"
+                                   headerText="#{bindings.SearchOrderHeaderVO1.hints.OrderDate.label}" id="c14"
+                                   width="15">
+                            <f:facet name="filter">
+                                <af:inputDate value="#{bindings.SearchOrderHeaderVO1Query.queryDescriptor.filterConjunctionCriterion.criterionMap.OrderDate.value}"
+                                              id="id2">
+                                    <af:convertDateTime pattern="#{bindings.SearchOrderHeaderVO1.hints.OrderDate.format}"/>
+                                </af:inputDate>
+                            </f:facet>
+                            <af:outputText value="#{row.OrderDate}"
+                                           shortDesc="#{bindings.SearchOrderHeaderVO1.hints.OrderDate.tooltip}"
+                                           id="ot9">
+                                <af:convertDateTime pattern="#{bindings.SearchOrderHeaderVO1.hints.OrderDate.format}"/>
+                            </af:outputText>
+                        </af:column>
+                        <af:column sortProperty="#{bindings.SearchOrderHeaderVO1.hints.OrderId.name}" filterable="true"
+                                   sortable="true" headerText="#{bindings.SearchOrderHeaderVO1.hints.OrderId.label}"
+                                   id="c15" width="15">
+                            <af:outputText value="#{row.OrderId}"
+                                           shortDesc="#{bindings.SearchOrderHeaderVO1.hints.OrderId.tooltip}" id="ot10">
+                                <af:convertNumber groupingUsed="false"
+                                                  pattern="#{bindings.SearchOrderHeaderVO1.hints.OrderId.format}"/>
+                            </af:outputText>
+                        </af:column>
+                    </af:table>
+                </af:dialog>
+            </af:popup>
+        </af:panelGroupLayout>
 </af:panelGroupLayout>
 </jsp:root>

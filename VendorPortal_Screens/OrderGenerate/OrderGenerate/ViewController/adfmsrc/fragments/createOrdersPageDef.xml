@@ -6,6 +6,10 @@
     <variableIterator id="variables"/>
     <iterator Binds="OrderHeaderVO1" RangeSize="25" DataControl="OrderAMDataControl" id="OrderHeaderVO1Iterator"/>
     <iterator Binds="OrderDetailVO2" RangeSize="25" DataControl="OrderAMDataControl" id="OrderDetailVO2Iterator"/>
+    <iterator Binds="SearchOrderHeaderVO1" RangeSize="25" DataControl="OrderAMDataControl"
+              id="SearchOrderHeaderVO1Iterator"/>
+    <searchRegion Binds="SearchOrderHeaderVO1Iterator" Criteria=""
+                  Customizer="oracle.jbo.uicli.binding.JUSearchBindingCustomizer" id="SearchOrderHeaderVO1Query"/>
   </executables>
   <bindings>
     <attributeValues IterBinding="OrderHeaderVO1Iterator" id="CustCd">
@@ -75,5 +79,22 @@
       </AttrNames>
     </attributeValues>
     <action id="Commit" DataControl="OrderAMDataControl" RequiresUpdateModel="true" Action="commitTransaction"/>
+    <tree IterBinding="SearchOrderHeaderVO1Iterator" id="SearchOrderHeaderVO1">
+      <nodeDefinition DefName="model.bspl.orders.views.SearchOrderHeaderVO" Name="SearchOrderHeaderVO10">
+        <AttrNames>
+          <Item Value="PoNo"/>
+          <Item Value="OrderDate"/>
+          <Item Value="OrderId"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <methodAction id="getOrders" RequiresUpdateModel="true" Action="invokeMethod" MethodName="getOrders"
+                  IsViewObjectMethod="false" DataControl="OrderAMDataControl"
+                  InstanceName="data.OrderAMDataControl.dataProvider"
+                  ReturnName="data.OrderAMDataControl.methodResults.getOrders_OrderAMDataControl_dataProvider_getOrders_result"/>
+    <methodAction id="PopulatePoDetails" RequiresUpdateModel="true" Action="invokeMethod" MethodName="PopulatePoDetails"
+                  IsViewObjectMethod="false" DataControl="OrderAMDataControl"
+                  InstanceName="data.OrderAMDataControl.dataProvider"
+                  ReturnName="data.OrderAMDataControl.methodResults.PopulatePoDetails_OrderAMDataControl_dataProvider_PopulatePoDetails_result"/>
   </bindings>
 </pageDefinition>

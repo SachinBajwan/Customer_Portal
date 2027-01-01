@@ -15,7 +15,10 @@ import javax.faces.context.FacesContext;
 
 import model.bspl.orders.services.common.OrderAM;
 
+import oracle.jbo.Row;
+import oracle.jbo.RowSetIterator;
 import oracle.jbo.ViewCriteria;
+import oracle.jbo.domain.Number;
 import oracle.jbo.server.ApplicationModuleImpl;
 import oracle.jbo.server.ViewLinkImpl;
 import oracle.jbo.server.ViewObjectImpl;
@@ -137,7 +140,7 @@ public class OrderAMImpl extends ApplicationModuleImpl implements OrderAM {
             System.out.println(resolveExpression("#{pageFlowScope.vendorId}"));
 
             String vendorId = (String) resolveExpression("#{pageFlowScope.vendorId}");
-            String CustomerCode = getCustomerCode(vendorId);
+            String CustomerCode = getCustomerCode(vendorId); 
             ViewCriteria hVc = this.getSearchOrderHeaderVO1().getViewCriteria("SearchOrderHeaderVOCriteria1");
             this.getSearchOrderHeaderVO1().applyViewCriteria(hVc, false);
             System.out.println("Customer Code  : "+CustomerCode);
@@ -174,5 +177,48 @@ public class OrderAMImpl extends ApplicationModuleImpl implements OrderAM {
     }
     
     
+    public String PopulatePoDetails() {
+        ViewObjectImpl vo_pop = this.getSearchOrderHeaderVO1();
+        ViewObjectImpl vo_hdr = this.getOrderHeaderVO1();
+        ViewObjectImpl vo_dt = this.getOrderDetailVO2();
+        ViewObjectImpl vo = this.getOrderDetailVO1();
+        //        vo.setRangeSize(-1);                 // Optimization Purpose
+
+        String PoNo = vo_pop.getCurrentRow().getAttribute("PoNo").toString();
+        String OrderId = vo_pop.getCurrentRow().getAttribute("OrderId").toString();
+       
+        if (PoNo != null) {
+            vo.setWhereClause("OrderDetailEO.ORDER_ID = '"+OrderId+"'");
+            vo.executeQuery();
+            System.out.println(vo.getEstimatedRowCount());
+            RowSetIterator rsi = vo.createRowSetIterator(null);
+            while (rsi.hasNext()) {
+                Row r1 = rsi.next();
+                Row rr = vo_dt.createRow();
+                rr.setAttribute("OrderId", vo_hdr.getCurrentRow().getAttribute("OrderId").toString());
+                rr.setAttribute("ProductCode", r1.getAttribute("ProductCode") != null ? r1.getAttribute("ProductCode") : "");
+                rr.setAttribute("Uom", r1.getAttribute("Uom") != null ? r1.getAttribute("Uom") : "");
+                rr.setAttribute("Quantity", r1.getAttribute("Quantity") != null ? r1.getAttribute("Quantity") : new Number(0));
+                rr.setAttribute("Rate", r1.getAttribute("Rate") != null ? r1.getAttribute("Rate") : new Number(0));
+                rr.setAttribute("Gst", r1.getAttribute("Gst") != null ? r1.getAttribute("Gst") : new Number(0));
+                rr.setAttribute("TaxableAmount", r1.getAttribute("TaxableAmount") != null ? r1.getAttribute("TaxableAmount") : new Number(0));
+                rr.setAttribute("GstAmount", r1.getAttribute("GstAmount") != null ? r1.getAttribute("GstAmount") : new Number(0));
+                rr.setAttribute("TotalAmount", r1.getAttribute("TotalAmount") != null ? r1.getAttribute("TotalAmount") : new Number(0));               
+                vo_dt.insertRow(rr);
+                
+            }
+            vo.setWhereClause("");
+            rsi.closeRowSetIterator();
+        }
+        return null;
+    }
+
+    /**
+     * Container's getter for SearchOrderHeaderVO2.
+     * @return SearchOrderHeaderVO2
+     */
+    public ViewObjectImpl getSearchOrderHeaderVO2() {
+        return (ViewObjectImpl) findViewObject("SearchOrderHeaderVO2");
+    }
 }
 

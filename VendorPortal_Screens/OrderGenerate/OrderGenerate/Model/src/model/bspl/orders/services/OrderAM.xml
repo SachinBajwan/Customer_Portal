@@ -24,6 +24,9 @@
   <ViewUsage
     Name="SearchOrderHeaderVO1"
     ViewObjectName="model.bspl.orders.views.SearchOrderHeaderVO"/>
+  <ViewUsage
+    Name="SearchOrderHeaderVO2"
+    ViewObjectName="model.bspl.orders.views.SearchOrderHeaderVO"/>
   <ViewLinkUsage
     Name="FkOrderDetailHeaderLink1"
     ViewLinkObjectName="model.bspl.orders.views.links.FkOrderDetailHeaderLink"
@@ -49,6 +52,13 @@
     <Method
       Name="getOrders"
       MethodName="getOrders">
+      <Return
+        Name="_return_type_"
+        Type="java.lang.String"/>
+    </Method>
+    <Method
+      Name="PopulatePoDetails"
+      MethodName="PopulatePoDetails">
       <Return
         Name="_return_type_"
         Type="java.lang.String"/>

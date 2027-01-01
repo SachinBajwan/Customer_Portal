@@ -4,13 +4,24 @@ import java.math.BigDecimal;
 
 import java.math.RoundingMode;
 
+import java.util.ArrayList;
 import java.util.Date;
 
+import java.util.List;
+
+import javax.el.ELContext;
+import javax.el.ExpressionFactory;
+import javax.el.ValueExpression;
+
+import javax.faces.application.Application;
 import javax.faces.context.FacesContext;
 import javax.faces.event.ActionEvent;
 
 import javax.faces.event.ValueChangeEvent;
 
+import javax.faces.model.SelectItem;
+
+import model.bspl.orders.services.OrderAMImpl;
 import model.bspl.orders.views.OrderDetailVORowImpl;
 
 import oracle.adf.model.BindingContext;
@@ -19,6 +30,7 @@ import oracle.adf.model.binding.DCBindingContainer;
 import oracle.adf.model.binding.DCDataControl;
 import oracle.adf.model.binding.DCIteratorBinding;
 
+import oracle.adf.view.rich.component.rich.RichPopup;
 import oracle.adf.view.rich.component.rich.input.RichInputText;
 
 import oracle.adf.view.rich.component.rich.output.RichOutputText;
@@ -46,6 +58,7 @@ public class OrderBean {
     private RichOutputText bindSgst;
     private RichOutputText bindGrandTotal;
     private RichOutputText gstTotal;
+    private RichPopup bindPoPopup;
 
     public OrderBean() {
     }
@@ -504,5 +517,91 @@ public class OrderBean {
         } catch (Exception e) {
             return BigDecimal.ZERO;
         }
+    }
+
+    public void populateOrders(ActionEvent actionEvent) {
+        // Add event code here...
+        OperationBinding op = null;
+        op = ADFUtils.findOperation("getOrders");
+        op.execute();
+        RichPopup.PopupHints hints = new RichPopup.PopupHints();
+        getBindPoPopup().show(hints);
+    }
+
+    public void setBindPoPopup(RichPopup bindPoPopup) {
+        this.bindPoPopup = bindPoPopup;
+    }
+
+    public RichPopup getBindPoPopup() {
+        return bindPoPopup;
+    }
+
+    public void populatePoDtl(ActionEvent actionEvent) {
+        OperationBinding op = null;
+        op = ADFUtils.findOperation("PopulatePoDetails");
+        op.execute();
+        getBindPoPopup().hide();
+        AdfFacesContext.getCurrentInstance().addPartialTarget(bindSubTotal);
+        AdfFacesContext.getCurrentInstance().addPartialTarget(gstTotal);
+        AdfFacesContext.getCurrentInstance().addPartialTarget(bindGrandTotal);
+    }
+    
+    
+    public List<SelectItem> getShipAddressSuggestions(String searchText) {
+
+        List<SelectItem> suggestions = new ArrayList<SelectItem>();
+
+        if (searchText == null || searchText.trim().isEmpty()) {
+            return suggestions;
+        }
+
+        ViewObject vo = getAm().getSearchOrderHeaderVO2();
+
+//        vo.setNamedWhereClauseParam("bindUnitCd", unitCd);
+//        vo.setNamedWhereClauseParam("bindGlSubtype1", glSubtype1);
+
+        vo.setWhereClause("UPPER(PO_NO) LIKE UPPER(:searchText)");
+        vo.defineNamedWhereClauseParam(
+            "searchText", null, null
+        );
+
+        vo.setNamedWhereClauseParam(
+            "searchText", searchText + "%"
+        );
+
+        vo.executeQuery();
+            System.out.println(vo.getEstimatedRowCount());
+        while (vo.hasNext()) {
+
+            Row row = vo.next();
+
+            suggestions.add(
+                new SelectItem(
+                    row.getAttribute("PoNo"),
+                    row.getAttribute("PoNo").toString()
+                )
+            );
+        }
+        return suggestions;
+    }
+    
+    private OrderAMImpl getAm() {
+        ELContext elContext = null;
+        ValueExpression valueExp = null;
+        // logger.info("start:getAm()");
+        try {
+            FacesContext fc = FacesContext.getCurrentInstance();
+            Application app = fc.getApplication();
+            ExpressionFactory elFactory = app.getExpressionFactory();
+            elContext = fc.getELContext();
+            valueExp =
+                elFactory.createValueExpression(elContext, "#{data.OrderAMDataControl.dataProvider}",
+                                                Object.class);
+        } catch (Exception e) {
+            //            System.out.println("Error Occured:-" + e);
+            //logger.error("getAm():" + e);
+        }
+        // logger.info("finish:getAm()");
+        return (OrderAMImpl) valueExp.getValue(elContext);
     }
 }
